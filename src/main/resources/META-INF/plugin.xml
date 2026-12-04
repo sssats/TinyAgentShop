@@ -1,0 +1,37 @@
+<idea-plugin>
+    <id>tinyagentshop</id>
+    <name>Tiny Agent Shop</name>
+    <vendor url="https://github.com/sssats/TinyAgentShop">sssats</vendor>
+    <description><![CDATA[
+    A small workshop for Claude Code CLI sessions: every conversation of your projects in one list,
+    background sessions that survive closing tabs and the IDE, folders, an archive,
+    and terminal tabs in the tool window or the editor area.
+    ]]></description>
+
+    <dependencies>
+        <plugin id="org.jetbrains.plugins.terminal"/>
+        <!-- the new (reworked) terminal: TerminalToolWindowTabsManager / TerminalView -->
+        <module name="intellij.terminal.frontend"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Agent Shop" anchor="left" icon="/icons/toolWindow.svg" canCloseContents="true"
+                    factoryClass="tinyagentshop.SessionsToolWindowFactory"/>
+        <fileEditorProvider implementation="tinyagentshop.SessionEditorProvider"/>
+        <editorTabTitleProvider implementation="tinyagentshop.SessionTabTitleProvider"/>
+        <fileIconProvider implementation="tinyagentshop.SessionFileIconProvider" order="first"/>
+        <postStartupActivity implementation="tinyagentshop.RestoreSessionsActivity"/>
+        <notificationGroup id="Tiny Agent Shop" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="TinyAgentShop.EditorTab">
+            <separator/>
+            <action id="TinyAgentShop.MoveTab" class="tinyagentshop.MoveSessionTabAction"/>
+            <action id="TinyAgentShop.RenameTab" class="tinyagentshop.RenameSessionTabAction"/>
+            <action id="TinyAgentShop.ReattachTab" class="tinyagentshop.ReattachSessionTabAction"/>
+            <action id="TinyAgentShop.ShowInList" class="tinyagentshop.ShowInListSessionTabAction"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>
